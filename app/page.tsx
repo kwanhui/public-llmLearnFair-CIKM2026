@@ -9,12 +9,12 @@ export default function LandingPage() {
           CIKM 2026 Demo Track
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
-          SAGE
+          GuardTutor
         </h1>
         <p className="mt-4 text-lg text-muted-foreground md:text-xl">
           A guardrailed LLM tutor that scaffolds self-regulated learning for adult
-          learners. <span className="font-medium text-foreground">SAGE</span>{" "}
-          (Scaffolded, Audited, Guided Education) wraps a commercial Large Language
+          learners. <span className="font-medium text-foreground">GuardTutor</span>{" "}
+          wraps a commercial Large Language
           Model (LLM) with interface-level scaffolds that prompt learners to plan,
           paraphrase, and attempt before the tutor answers, so it guides thinking
           instead of handing over answers. A counterfactual fairness audit runs as a
@@ -80,7 +80,7 @@ export default function LandingPage() {
         <div className="mt-4 grid gap-2 md:grid-cols-2">
           <FurtherInfo
             term="Self-Regulated Learning (SRL)"
-            desc="A model of learning, due to Zimmerman (2002), in which learners cycle through three phases: forethought (planning), performance (monitoring), and reflection (self-evaluation). SAGE maps one interface scaffold to each phase so the tutor reinforces the cycle instead of bypassing it."
+            desc="A model of learning, due to Zimmerman (2002), in which learners cycle through three phases: forethought (planning), performance (monitoring), and reflection (self-evaluation). GuardTutor maps one interface scaffold to each phase so the tutor reinforces the cycle instead of bypassing it."
           />
           <FurtherInfo
             term="Counterfactual fairness audit"

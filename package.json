@@ -2,7 +2,7 @@
   "name": "llmlearnfair",
   "version": "0.1.0",
   "private": true,
-  "description": "SAGE: a guardrailed LLM tutor that scaffolds self-regulated learning for adult learners, with an online counterfactual fairness audit.",
+  "description": "GuardTutor: a guardrailed LLM tutor that scaffolds self-regulated learning for adult learners, with an online counterfactual fairness audit.",
   "license": "MIT",
   "engines": {
     "node": ">=20.0.0",

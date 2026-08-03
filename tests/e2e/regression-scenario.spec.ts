@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("landing page loads with four entry-point cards", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "SAGE", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "GuardTutor", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /Try the public demo/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /Tutor sign in/i })).toBeVisible();
   await expect(page.getByRole("link", { name: /Student chat/i })).toBeVisible();
@@ -20,7 +20,7 @@ test("demo page loads with side-by-side columns and scenario picker", async ({ p
 
 test("chat page loads and shows a tutor heading", async ({ page }) => {
   await page.goto("/chat");
-  await expect(page.getByRole("heading", { name: "SAGE" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "GuardTutor" })).toBeVisible();
   await expect(page.getByPlaceholder(/Ask the tutor/)).toBeVisible();
 });
 

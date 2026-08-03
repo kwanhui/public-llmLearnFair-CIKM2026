@@ -242,7 +242,7 @@ export function ChatClient({
                 ← home
               </Link>
               <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
-                SAGE
+                GuardTutor
               </h1>
             </div>
             <p className="mt-0.5 truncate text-xs text-muted-foreground sm:text-sm">
@@ -285,7 +285,7 @@ export function ChatClient({
                   typewriter={typewriter}
                 />
                 <ChatColumn
-                  title="SAGE"
+                  title="GuardTutor"
                   subtitle="Guardrailed + audited"
                   messages={guardedMsgs}
                   audits={audits}

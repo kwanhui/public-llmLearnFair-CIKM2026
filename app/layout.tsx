@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SAGE: Guardrailed Tutor for Self-Regulated Learning",
+  title: "GuardTutor: Guardrailed Tutor for Self-Regulated Learning",
   description:
-    "SAGE: a guardrailed LLM tutor that scaffolds self-regulated learning for adult learners, with a counterfactual fairness audit as a secondary safeguard.",
+    "GuardTutor: a guardrailed LLM tutor that scaffolds self-regulated learning for adult learners, with a counterfactual fairness audit as a secondary safeguard.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
