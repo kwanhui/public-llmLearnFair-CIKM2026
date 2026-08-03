@@ -111,7 +111,7 @@ Citation metadata is in [`CITATION.cff`](CITATION.cff); a BibTeX entry:
 
 ```bibtex
 @inproceedings{Lim2026SAGE,
-  title     = {A Guardrailed LLM Tutoring System with Scaffolded Self-Regulated Learning for Adult Education},
+  title     = {GuardTutor: A Guardrailed LLM Tutoring System with Scaffolded Self-Regulated Learning for Adult Education},
   author    = {Lim, Kwan Hui and Ren, Jing and Zhang, Yimiao and Chye, Stefanie and Wong, Amy},
   year      = {2026},
   booktitle = {To be confirmed (under review)},

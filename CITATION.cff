@@ -27,7 +27,7 @@ license: MIT
 repository-code: "https://github.com/kwanhui/public-llmLearnFair-CIKM2026"
 preferred-citation:
   type: conference-paper
-  title: "A Guardrailed LLM Tutoring System with Scaffolded Self-Regulated Learning for Adult Education"
+  title: "GuardTutor: A Guardrailed LLM Tutoring System with Scaffolded Self-Regulated Learning for Adult Education"
   authors:
     - family-names: Lim
       given-names: Kwan Hui
