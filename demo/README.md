@@ -13,9 +13,10 @@ How to run, host, and walk through the system.
 
 ### Demo credentials
 
-- **Tutor login**: email `admin`; set the password yourself with
-  `pnpm change-admin-password` (stored as a bcrypt `ADMIN_PASSWORD_HASH`). The
-  hosted-demo password is given in the companion paper, not in this repo.
+- **Tutor login**: email `admin`, password `demo1234` on the hosted demo. It is
+  a shared credential for a public demonstration and guards synthetic data
+  only. For any deployment of your own, set your own with
+  `pnpm change-admin-password` (stored as a bcrypt `ADMIN_PASSWORD_HASH`).
 - **Students**: no login; they join through a one-time invite link the tutor
   generates from a cohort's Overview tab.
 
@@ -44,8 +45,8 @@ The first run after the demo has been idle can be slow; send one throwaway turn
 
 ### 2. Tutor admin
 
-1. Go to `/admin/login` and sign in as the tutor (email `admin`; the
-   hosted-demo password is in the companion paper, or set your own with
+1. Go to `/admin/login` and sign in as the tutor (email `admin`, password
+   `demo1234` on the hosted demo, or set your own with
    `pnpm change-admin-password`).
 2. **Create a cohort**, then **Generate invite link** on its Overview tab.
 3. Open the **Analytics** tab: turn volume, active students, scaffold pass rate,
