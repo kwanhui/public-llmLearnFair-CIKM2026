@@ -122,7 +122,7 @@ Citation metadata is in [`CITATION.cff`](CITATION.cff); a BibTeX entry:
 }
 ```
 
-The full reference will be updated here once the paper is accepted.
+Page numbers and the DOI are added here once the proceedings are published.
 
 ## Security note
 
