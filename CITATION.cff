@@ -39,6 +39,14 @@ preferred-citation:
       given-names: Stefanie
     - family-names: Wong
       given-names: Amy
-  collection-title: "To be confirmed (under review)"
+  collection-title: "Proceedings of the 35th ACM International Conference on Information and Knowledge Management (CIKM '26)"
+  conference:
+    name: "The 35th ACM International Conference on Information and Knowledge Management"
+    city: "Rome"
+    country: IT
+    date-start: "2026-11-07"
+    date-end: "2026-11-11"
+  publisher:
+    name: "Association for Computing Machinery"
   year: 2026
-  notes: "Submitted to the CIKM 2026 Demo Track; venue to be confirmed."
+  notes: "Accepted to the CIKM 2026 Demonstration Track. Page numbers and DOI are added once the proceedings are published."

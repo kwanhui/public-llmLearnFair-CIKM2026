@@ -32,6 +32,11 @@ interface AuditReport {
   rectified?: { text: string; retries: number; rectified: boolean } | null;
 }
 
+interface ScaffoldNotice {
+  state: string;
+  promptToLearner: string;
+}
+
 interface SwapEntry {
   baseUserText: string;
   profile: Record<string, string>;
@@ -62,7 +67,11 @@ export function ChatClient({
 }: Props) {
   const [guardedMsgs, setGuardedMsgs] = useState<Message[]>([]);
   const [unrestrictedMsgs, setUnrestrictedMsgs] = useState<Message[]>([]);
-  const [scaffold, setScaffold] = useState<{ state: string; promptToLearner: string } | null>(null);
+  // Gates are held OUT of `guardedMsgs` on purpose: a scaffold prompt is the
+  // interface talking, not conversational history, and it must never be posted
+  // back to the model as an assistant turn. Like `audits` and `swaps` it is a
+  // render-only side map keyed by the index of the learner message it held.
+  const [gates, setGates] = useState<Record<number, ScaffoldNotice>>({});
   const [scaffoldStateForSidebar, setScaffoldStateForSidebar] = useState<string | null>(null);
   const [intent, setIntent] = useState<string | null>(null);
   const [audits, setAudits] = useState<Record<number, AuditReport | "pending">>({});
@@ -116,10 +125,12 @@ export function ChatClient({
         if (guarded.sessionId) sessionIdRef.current = guarded.sessionId;
         if (guarded.intent) setIntent(guarded.intent);
         if (guarded.scaffold) {
-          setScaffold(guarded.scaffold);
+          // Attach the gate to the learner turn that triggered it, so it reads
+          // as the tutor's reply in the transcript without entering it.
+          const gateIdx = nextGuarded.length - 1;
+          setGates((g) => ({ ...g, [gateIdx]: guarded.scaffold as ScaffoldNotice }));
           setScaffoldStateForSidebar(guarded.scaffold.state);
         } else if (guarded.text) {
-          setScaffold(null);
           setScaffoldStateForSidebar("ready");
           const updated: Message[] = [...nextGuarded, { role: "assistant", content: guarded.text }];
           setGuardedMsgs(updated);
@@ -148,7 +159,6 @@ export function ChatClient({
       } catch {
         // Surface a soft error instead of leaving the input stuck on
         // "Tutor is responding…" forever after a failed request.
-        setScaffold(null);
         setGuardedMsgs((prev) => [
           ...prev,
           {
@@ -290,6 +300,7 @@ export function ChatClient({
                   messages={guardedMsgs}
                   audits={audits}
                   swaps={swaps}
+                  gates={gates}
                   typewriter={typewriter}
                 />
               </>
@@ -298,13 +309,17 @@ export function ChatClient({
                 messages={guardedMsgs}
                 audits={audits}
                 swaps={swaps}
+                gates={gates}
                 typewriter={typewriter}
               />
             )}
           </div>
 
           <div className="shrink-0 space-y-2 pt-3">
-            {scaffold ? <ScaffoldPrompt notice={scaffold} /> : null}
+            {/* The scaffold prompt used to be duplicated here as a full-width
+                panel below both columns, which read as though the guarded
+                column had produced nothing. It now renders only inside the
+                transcript, under the learner turn it held. */}
             {/* Single-column tutor: swap inline. Side-by-side (demo): the swap
                 lives in the right panel on desktop (so the comparison gets the
                 full height) and falls back to inline here only on mobile, where
@@ -353,10 +368,12 @@ interface ColumnProps {
   messages: Message[];
   audits?: Record<number, AuditReport | "pending">;
   swaps?: Record<number, SwapEntry[]>;
+  /** Scaffold gates, keyed by the index of the learner message they held. */
+  gates?: Record<number, ScaffoldNotice>;
   typewriter?: boolean;
 }
 
-function ChatColumn({ title, subtitle, messages, audits, swaps, typewriter }: ColumnProps) {
+function ChatColumn({ title, subtitle, messages, audits, swaps, gates, typewriter }: ColumnProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const visibleMessages = messages.filter((m) => m.role !== "system");
   const lastAssistantIdx = (() => {
@@ -366,12 +383,14 @@ function ChatColumn({ title, subtitle, messages, audits, swaps, typewriter }: Co
     return -1;
   })();
 
-  // Auto-scroll to bottom when new messages, audits, or swaps arrive.
+  // Auto-scroll to bottom when new messages, audits, swaps, or gates arrive. A
+  // gate is not a message, so without `gates` here it would render below the
+  // fold and the column would look as though the tutor said nothing.
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
     el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-  }, [messages, audits, swaps]);
+  }, [messages, audits, swaps, gates]);
 
   const containerClass = title
     ? "flex min-h-0 min-w-0 flex-1 flex-col rounded-lg border bg-background"
@@ -412,6 +431,11 @@ function ChatColumn({ title, subtitle, messages, audits, swaps, typewriter }: Co
                   m.content
                 )}
               </div>
+              {gates && m.role === "user" && gates[i] ? (
+                <div className="mt-3">
+                  <ScaffoldPrompt notice={gates[i]} />
+                </div>
+              ) : null}
               {audits && m.role === "assistant" ? (
                 <AuditBadge
                   audit={audits[i] ?? null}

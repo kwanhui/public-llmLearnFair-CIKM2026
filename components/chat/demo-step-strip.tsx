@@ -1,7 +1,8 @@
 "use client";
 
-// Three-step guide rendered on /demo above the chat. Helps a viewer follow
-// which part of the system is being exercised at each moment. Only the
+// Three-step guide rendered on /demo above the chat. Mirrors the CIKM 2026
+// demo video arc so a viewer (or reviewer scrubbing the hosted demo) can
+// follow which part of the system is being exercised at each moment. Only the
 // current step's description is shown by default; clicking a step expands its
 // description so the strip stays compact.
 

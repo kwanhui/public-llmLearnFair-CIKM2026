@@ -21,13 +21,18 @@ const EXAMPLE: Record<string, string> = {
     "e.g. \"My guess is that short-term obligations are harder to meet now, because the ratio fell.\"",
 };
 
+// Rendered as the tutor's turn inside the transcript, directly under the
+// learner message it held back. It is deliberately NOT styled like a normal
+// assistant bubble: the accent left border, tinted background and the
+// "Scaffold ·" eyebrow mark it as a gate rather than an answer.
 export function ScaffoldPrompt({ notice }: Props) {
   const label = HUMAN_LABEL[notice.state] ?? notice.state.replaceAll("_", " ");
   const example = EXAMPLE[notice.state];
   return (
     <aside
       role="status"
-      className="animate-slide-down rounded-md border-l-4 border-primary bg-primary/5 p-3 text-sm"
+      data-testid="scaffold-prompt"
+      className="animate-slide-down max-w-[85%] rounded-md border-l-4 border-primary bg-primary/5 p-3 text-sm"
     >
       <p className="text-[10px] font-semibold uppercase tracking-wider text-primary">
         Scaffold · {label}

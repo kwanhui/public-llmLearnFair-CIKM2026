@@ -76,7 +76,7 @@ export async function POST(req: Request) {
   const runner = buildRunner(config);
   const previousAssistant = [...messages].reverse().find((m) => m.role === "assistant");
   const scaffold = previousAssistant
-    ? runner.pickForFollowUp(classification.intent)
+    ? runner.pickForFollowUp(classification.intent, previousAssistant.content)
     : runner.pickFor(classification.intent);
   const outcome = scaffold?.step(
     "awaiting_approach",

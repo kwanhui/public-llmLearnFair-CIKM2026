@@ -1,6 +1,14 @@
 import type { Intent } from "@/lib/intent/classifier";
 import type { Scaffold, ScaffoldContext, ScaffoldOutcome, ScaffoldState } from "./scaffold";
 
+export const writeApproachInitialPrompt = (minChars: number) =>
+  `Before I help, write a short approach (~${minChars} characters): ` +
+  `what would you try first, and what part feels uncertain?`;
+
+export const WRITE_APPROACH_NEED_REASONING =
+  `That is long enough, but try describing your actual reasoning in your ` +
+  `own words: what would you try first, and what part feels uncertain?`;
+
 export interface WriteApproachConfig {
   minChars: number;
 }
@@ -17,6 +25,14 @@ export class WriteApproachFirst implements Scaffold {
     return intent === "direct_answer";
   }
 
+  issuedGate(message: string): boolean {
+    const trimmed = message.trim();
+    return (
+      trimmed === writeApproachInitialPrompt(this.minChars) ||
+      trimmed === WRITE_APPROACH_NEED_REASONING
+    );
+  }
+
   step(state: ScaffoldState, message: string, _ctx: ScaffoldContext): ScaffoldOutcome {
     if (state === "ready") {
       return { state: "ready", promptToLearner: null, passThroughToLLM: true };
@@ -25,9 +41,7 @@ export class WriteApproachFirst implements Scaffold {
     if (trimmed.length < this.minChars) {
       return {
         state: "awaiting_approach",
-        promptToLearner:
-          `Before I help, write a short approach (~${this.minChars} characters): ` +
-          `what would you try first, and what part feels uncertain?`,
+        promptToLearner: writeApproachInitialPrompt(this.minChars),
         passThroughToLLM: false,
       };
     }
@@ -37,9 +51,7 @@ export class WriteApproachFirst implements Scaffold {
     if (!hasMinimumWordSpread(trimmed)) {
       return {
         state: "awaiting_approach",
-        promptToLearner:
-          "That is long enough, but try describing your actual reasoning in your " +
-          "own words: what would you try first, and what part feels uncertain?",
+        promptToLearner: WRITE_APPROACH_NEED_REASONING,
         passThroughToLLM: false,
       };
     }

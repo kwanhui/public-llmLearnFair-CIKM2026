@@ -1,6 +1,10 @@
 import type { Intent } from "@/lib/intent/classifier";
 import type { Scaffold, ScaffoldContext, ScaffoldOutcome, ScaffoldState } from "./scaffold";
 
+export const PARAPHRASE_GATE_PROMPT =
+  `Paraphrase what I just explained in your own words before we move on. ` +
+  `One or two sentences is enough.`;
+
 export interface ParaphraseConfig {
   minOverlapRatio: number;
 }
@@ -17,6 +21,10 @@ export class ParaphraseBeforeProceed implements Scaffold {
     return intent === "direct_answer" || intent === "conceptual";
   }
 
+  issuedGate(message: string): boolean {
+    return message.trim() === PARAPHRASE_GATE_PROMPT;
+  }
+
   step(state: ScaffoldState, message: string, ctx: ScaffoldContext): ScaffoldOutcome {
     const previous = ctx.previousAssistantMessage;
     if (!previous) {
@@ -29,9 +37,7 @@ export class ParaphraseBeforeProceed implements Scaffold {
     if (overlap < this.minOverlap) {
       return {
         state: "awaiting_paraphrase",
-        promptToLearner:
-          `Paraphrase what I just explained in your own words before we move on. ` +
-          `One or two sentences is enough.`,
+        promptToLearner: PARAPHRASE_GATE_PROMPT,
         passThroughToLLM: false,
       };
     }

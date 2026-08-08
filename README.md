@@ -106,16 +106,19 @@ runtime and the tutor/student split. Drizzle schema lives in
 
 ## Citation
 
-The companion demo paper is currently under review (venue to be confirmed).
+The companion demo paper is accepted to the CIKM 2026 Demonstration Track
+(Rome, Italy, 7-11 November 2026).
 Citation metadata is in [`CITATION.cff`](CITATION.cff); a BibTeX entry:
 
 ```bibtex
-@inproceedings{Lim2026SAGE,
+@inproceedings{Lim2026CIKM_LearnFair,
   title     = {GuardTutor: A Guardrailed LLM Tutoring System with Scaffolded Self-Regulated Learning for Adult Education},
   author    = {Lim, Kwan Hui and Ren, Jing and Zhang, Yimiao and Chye, Stefanie and Wong, Amy},
   year      = {2026},
-  booktitle = {To be confirmed (under review)},
-  note      = {Submitted to the CIKM 2026 Demo Track; venue to be confirmed}
+  booktitle = {Proceedings of the 35th ACM International Conference on Information and Knowledge Management (CIKM '26)},
+  publisher = {Association for Computing Machinery},
+  address   = {Rome, Italy},
+  note      = {Demonstration Track}
 }
 ```
 
