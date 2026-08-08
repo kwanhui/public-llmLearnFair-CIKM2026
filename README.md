@@ -12,7 +12,7 @@ companion to the CIKM 2026 demo paper; the upstream system continues to
 evolve separately.
 
 GuardTutor is a guardrailed LLM tutor that
-scaffolds self-regulated learning for adult learners, built as a Next.js 15 app
+scaffolds self-regulated learning for adult learners, built as a Next.js 16 app
 on Vercel. Interface-level scaffolds prompt learners to plan, paraphrase, and
 attempt before the tutor answers; a counterfactual fairness audit runs as a
 secondary safeguard, checking that the tutor responds consistently across

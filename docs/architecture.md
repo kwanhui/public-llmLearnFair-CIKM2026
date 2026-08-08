@@ -1,6 +1,6 @@
 # Architecture
 
-llmLearnFair is a Next.js 15 (App Router) app on Vercel. It splits into two
+llmLearnFair is a Next.js 16 (App Router) app on Vercel. It splits into two
 runtime modes (student and tutor) over a shared Postgres database (Vercel
 Postgres / Neon), with one tutor → many cohorts → many pseudonymous students.
 
