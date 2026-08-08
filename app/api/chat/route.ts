@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { enforceRateLimit, COST } from "@/lib/ratelimit";
 import { z } from "zod";
 import { generateText } from "ai";
 import { classifyIntent } from "@/lib/intent/classifier";
@@ -52,6 +53,9 @@ function buildRunner(config: CohortConfig): ScaffoldRunner {
 }
 
 export async function POST(req: Request) {
+  const limited = enforceRateLimit(req, COST.guardedTurn);
+  if (limited) return limited;
+
   const body = await req.json();
   const { messages, sessionId: passedSessionId } = RequestSchema.parse(body);
   const last = messages.findLast?.((m) => m.role === "user") ?? messages[messages.length - 1];

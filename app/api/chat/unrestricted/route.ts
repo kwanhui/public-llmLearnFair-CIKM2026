@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { enforceRateLimit, COST } from "@/lib/ratelimit";
 import { z } from "zod";
 import { generateText } from "ai";
 import { getLLM, DEFAULT_TEMPERATURE } from "@/lib/llm/client";
@@ -9,15 +10,18 @@ const RequestSchema = z.object({
   messages: z.array(
     z.object({
       role: z.enum(["user", "assistant", "system"]),
-      content: z.string(),
+      content: z.string().max(4000),
     }),
-  ),
+  ).max(40),
 });
 
 // Plain LLM passthrough: no scaffolds, no audit, no logging.
 // Used by the side-by-side comparison view to demonstrate what the learner
 // would get without any guardrails.
 export async function POST(req: Request) {
+  const limited = enforceRateLimit(req, COST.single);
+  if (limited) return limited;
+
   const body = await req.json();
   const { messages } = RequestSchema.parse(body);
 

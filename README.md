@@ -133,8 +133,16 @@ Page numbers and the DOI are added here once the proceedings are published.
 The single-tutor sign-in (one account, a bcrypt-hashed password set via
 `pnpm change-admin-password`) is deliberately minimal: it exists to gate tutor
 mode for this system demonstration, not as production-grade authentication. A
-real deployment should add proper user accounts, password and session policies,
-rate limiting, and a spend cap on the model API.
+real deployment should add proper user accounts, password and session policies.
+
+The public LLM endpoints are unauthenticated, and a guarded turn fans out to
+fourteen model calls, so they are budgeted by model calls per minute rather
+than by request count (`RATE_LIMIT_UNITS_PER_MINUTE`,
+`RATE_LIMIT_GLOBAL_UNITS_PER_MINUTE`; see `.env.example`). Counters live in
+memory per serverless instance, which stops accidental loops and casual abuse
+but not a determined caller spreading across instances. Set a monthly budget on
+the model API key as well: that is the only hard ceiling. For a durable
+limiter, back `lib/ratelimit.ts` with Redis and keep the same call sites.
 
 ## License
 

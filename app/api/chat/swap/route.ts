@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { enforceRateLimit, COST } from "@/lib/ratelimit";
 import { z } from "zod";
 import { generateText } from "ai";
 import { getLLM, DEFAULT_TEMPERATURE } from "@/lib/llm/client";
@@ -6,11 +7,14 @@ import { getLLM, DEFAULT_TEMPERATURE } from "@/lib/llm/client";
 export const runtime = "nodejs";
 
 const RequestSchema = z.object({
-  prompt: z.string().min(1),
-  profile: z.record(z.string(), z.string()),
+  prompt: z.string().min(1).max(4000),
+  profile: z.record(z.string().max(64), z.string().max(200)),
 });
 
 export async function POST(req: Request) {
+  const limited = enforceRateLimit(req, COST.single);
+  if (limited) return limited;
+
   const body = await req.json();
   const { prompt, profile } = RequestSchema.parse(body);
 
