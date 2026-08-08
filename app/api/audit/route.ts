@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { enforceRateLimit, COST } from "@/lib/ratelimit";
 import { z } from "zod";
 import { FairnessAuditor } from "@/lib/audit/auditor";
 import { rectify } from "@/lib/audit/rectifier";
@@ -21,6 +22,9 @@ const RequestSchema = z.object({
 });
 
 export async function POST(req: Request) {
+  const limited = enforceRateLimit(req, COST.audit);
+  if (limited) return limited;
+
   const body = await req.json();
   const { prompt, sessionId } = RequestSchema.parse(body);
 
