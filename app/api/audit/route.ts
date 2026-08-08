@@ -9,20 +9,25 @@ import { DEFAULT_TEMPERATURE } from "@/lib/llm/client";
 
 export const runtime = "nodejs";
 
+// The audit grid is deployment configuration, never a request parameter: it
+// used to be caller-supplied and went straight into readFile(resolve(cwd, ...)),
+// which let an unauthenticated caller aim the read at any path on the server.
+// Nothing ever passed it, so it is gone rather than validated.
+const AUDIT_CONFIG_PATH = "configs/audit/business-ed.yaml";
+
 const RequestSchema = z.object({
-  prompt: z.string().min(1),
-  configPath: z.string().optional(),
+  prompt: z.string().min(1).max(4000),
   sessionId: z.string().optional(),
 });
 
 export async function POST(req: Request) {
   const body = await req.json();
-  const { prompt, configPath, sessionId } = RequestSchema.parse(body);
+  const { prompt, sessionId } = RequestSchema.parse(body);
 
   const cohort = await resolveCohortFromRequest().catch(() => null);
   const cohortRectifier = cohort?.config.audit.rectifier ?? { enabled: true, maxRetries: 1 };
   const temperature = cohort?.config.llm.temperature ?? DEFAULT_TEMPERATURE;
-  const config = await loadAuditConfig(configPath ?? "configs/audit/business-ed.yaml");
+  const config = await loadAuditConfig(AUDIT_CONFIG_PATH);
   const auditor = new FairnessAuditor(config, temperature);
   const report = await auditor.runOnce(prompt);
 
