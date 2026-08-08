@@ -7,6 +7,10 @@
 
 **Live demo:** https://llmlearnfair.vercel.app/demo (no auth required)
 
+This hosted instance builds from this repository and is frozen as the
+companion to the CIKM 2026 demo paper; the upstream system continues to
+evolve separately.
+
 GuardTutor is a guardrailed LLM tutor that
 scaffolds self-regulated learning for adult learners, built as a Next.js 15 app
 on Vercel. Interface-level scaffolds prompt learners to plan, paraphrase, and
@@ -82,8 +86,8 @@ build picks up the connection string. After that, every push to `main` in your
 copy auto-deploys to your own production URL.
 
 The result is entirely yours: your keys, your database, your Vercel project. It
-is independent of any demo the authors host (the authors' hosted demo runs from
-a separate, private deployment, so deploying from this repo does not touch it).
+is independent of the demo the authors host (the clone lands in your own Vercel
+account, so deploying it does not touch the authors' instance).
 For manual or local CLI deploy, see [`demo/deploy.md`](demo/deploy.md).
 
 ## Development
