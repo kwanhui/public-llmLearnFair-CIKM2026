@@ -90,6 +90,39 @@ describe("AttemptBeforeReveal", () => {
     expect(out.passThroughToLLM).toBe(false);
   });
 
+  // Regression: the chat UI keeps a fired gate as render-only state and never
+  // posts it back as history, so the only evidence of "already asked" is a
+  // learner turn that drew no reply. Matching on the gate text alone made the
+  // gate re-fire forever in the real app while passing a hand-built history.
+  it("releases on the transcript the chat UI actually posts", () => {
+    const out = scaffold.step("awaiting_attempt", "Harder to meet, because the ratio fell.", {
+      intent: "conceptual",
+      // No previousAssistantMessage at all: the gate was never in the history.
+      heldPreviousTurn: true,
+      config: {},
+    });
+    expect(out.passThroughToLLM).toBe(true);
+    expect(out.state).toBe("ready");
+  });
+
+  it("still holds the first turn when nothing was held before it", () => {
+    const out = scaffold.step("awaiting_attempt", question, {
+      intent: "conceptual",
+      heldPreviousTurn: false,
+      config: {},
+    });
+    expect(out.passThroughToLLM).toBe(false);
+  });
+
+  it("holds a thin attempt even once the learner has been asked", () => {
+    const out = scaffold.step("awaiting_attempt", "idk", {
+      intent: "conceptual",
+      heldPreviousTurn: true,
+      config: {},
+    });
+    expect(out.passThroughToLLM).toBe(false);
+  });
+
   it("holds again after a real tutor answer, not treating it as the gate", () => {
     const out = scaffold.step("awaiting_attempt", question, {
       intent: "conceptual",

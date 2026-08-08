@@ -24,6 +24,11 @@ export interface Scaffold {
 
 export interface ScaffoldContext {
   previousAssistantMessage?: string;
+  /** True when the learner's previous turn drew no assistant reply, which is
+   *  how a fired gate looks from the server. The chat UI keeps a gate as
+   *  render-only state and never posts it back as history, so the gate text
+   *  cannot be used to tell "already asked" from "asking now". */
+  heldPreviousTurn?: boolean;
   intent: Intent;
   config: Record<string, unknown>;
 }

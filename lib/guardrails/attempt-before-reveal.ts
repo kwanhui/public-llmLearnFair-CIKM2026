@@ -29,13 +29,19 @@ export class AttemptBeforeReveal implements Scaffold {
       passThroughToLLM: false,
     };
     // Whether the learner has already been asked is decided by the previous
-    // tutor turn, not by the length of what they just typed. A conceptual
-    // question is a question however long it runs, so measuring its characters
-    // conflated "asking" with "attempting": any real sentence cleared the old
+    // turn, not by the length of what they just typed. A conceptual question is
+    // a question however long it runs, so measuring its characters conflated
+    // "asking" with "attempting": any real sentence cleared the old
     // 30-character floor and the gate never fired.
-    const alreadyAsked = ctx.previousAssistantMessage
-      ? this.issuedGate(ctx.previousAssistantMessage)
-      : false;
+    //
+    // Two ways to see "already asked", because the chat UI and headless callers
+    // send different histories. The UI keeps a fired gate as render-only state
+    // and never posts it back, so there the evidence is a learner turn that
+    // drew no reply. Callers that do include the gate turn are matched on its
+    // text. Without the first branch the gate re-fires forever in the UI.
+    const alreadyAsked =
+      ctx.heldPreviousTurn === true ||
+      (ctx.previousAssistantMessage ? this.issuedGate(ctx.previousAssistantMessage) : false);
     if (!alreadyAsked) return hold;
     // This turn is the attempt. Hold only if it is too thin to be one.
     return message.trim().length < MIN_ATTEMPT_CHARS

@@ -78,6 +78,10 @@ export async function POST(req: Request) {
   });
 
   const runner = buildRunner(config);
+  // A held turn leaves a learner message with no assistant reply, so two
+  // consecutive user messages mean the previous turn was gated.
+  const lastUserIdx = messages.map((m) => m.role).lastIndexOf("user");
+  const heldPreviousTurn = lastUserIdx > 0 && messages[lastUserIdx - 1]?.role === "user";
   const previousAssistant = [...messages].reverse().find((m) => m.role === "assistant");
   const scaffold = previousAssistant
     ? runner.pickForFollowUp(classification.intent, previousAssistant.content)
@@ -88,6 +92,7 @@ export async function POST(req: Request) {
     {
       intent: classification.intent,
       previousAssistantMessage: previousAssistant?.content,
+      heldPreviousTurn,
       config: {},
     },
   ) ?? { state: "ready", promptToLearner: null, passThroughToLLM: true };
