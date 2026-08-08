@@ -20,8 +20,23 @@ How to run, host, and walk through the system.
 - **Students**: no login; they join through a one-time invite link the tutor
   generates from a cohort's Overview tab.
 
-> Synthetic data only. The single shared tutor account is a demo convenience;
-> set your own password with `pnpm change-admin-password` for any deployment.
+> **Not production authentication.** This sign-in exists to gate tutor mode for
+> a demonstration and for local testing, nothing more. It is one account seeded
+> from environment variables, always carrying the same role, so there are no
+> per-person credentials and no separation between a tutor and an
+> administrator. Sign-in is a password only, with no second factor and no
+> lockout or attempt limiting on the login route. Session lifetime is whatever
+> the auth library defaults to rather than a policy anyone chose, and there is
+> no way to revoke a session short of rotating the secret. The hosted demo's
+> password is published above and guards synthetic seeded data only.
+>
+> The password itself is stored as a bcrypt hash, which is the one part of this
+> that is fine. The weakness is the shared-account model around it, so that is
+> what to replace before running this with real learners: per-person accounts
+> through an established identity provider, role separation, deliberate session
+> expiry and revocation, attempt limiting on sign-in, and a record of
+> administrative access. Treat the current sign-in as a placeholder marking
+> where that work goes.
 
 ## Walkthrough
 

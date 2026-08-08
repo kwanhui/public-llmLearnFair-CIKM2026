@@ -132,8 +132,12 @@ Page numbers and the DOI are added here once the proceedings are published.
 
 The single-tutor sign-in (one account, a bcrypt-hashed password set via
 `pnpm change-admin-password`) is deliberately minimal: it exists to gate tutor
-mode for this system demonstration, not as production-grade authentication. A
-real deployment should add proper user accounts, password and session policies.
+mode for this system demonstration and for local testing, not as
+production-grade authentication. Before running this with real learners,
+replace it with per-person accounts through an established identity provider,
+role separation, deliberate session expiry and revocation, and attempt limiting
+on sign-in. `demo/README.md` sets out what the current sign-in does and does not
+do.
 
 The public LLM endpoints are unauthenticated, and a guarded turn fans out to
 fourteen model calls, so they are budgeted by model calls per minute rather
