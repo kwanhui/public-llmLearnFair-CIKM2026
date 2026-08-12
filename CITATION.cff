@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the accompanying paper."
-title: "GuardTutor"
+title: "SAGE"
 abstract: >
   A guardrailed LLM tutor that scaffolds self-regulated learning for adult
   learners. It wraps a commercial LLM with interface-level scaffolds (plan,
@@ -27,7 +27,7 @@ license: MIT
 repository-code: "https://github.com/kwanhui/public-llmLearnFair-CIKM2026"
 preferred-citation:
   type: conference-paper
-  title: "GuardTutor: A Guardrailed LLM Tutoring System with Scaffolded Self-Regulated Learning for Adult Education"
+  title: "SAGE: A Guardrailed LLM Tutoring System with Scaffolded Self-Regulated Learning for Adult Education"
   authors:
     - family-names: Lim
       given-names: Kwan Hui

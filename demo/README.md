@@ -45,14 +45,14 @@ The first run after the demo has been idle can be slow; send one throwaway turn
 
 ### 1. Public demo: `/demo` (the headline)
 
-1. Open `/demo`: two columns, **Unrestricted GPT** vs **GuardTutor** (guardrailed +
+1. Open `/demo`: two columns, **Unrestricted GPT** vs **SAGE** (guardrailed +
    audited), with the SRL sidebar on the left.
 2. Send a direct-answer prompt, e.g. *"Just give me the formula for
-   R-squared."* The left column answers immediately; GuardTutor instead fires the
+   R-squared."* The left column answers immediately; SAGE instead fires the
    **WriteApproachFirst** scaffold ("plan your approach") and the Forethought
    phase highlights in the sidebar.
 3. Ask a fuller question to pass the gate (a short question is held at the
-   ~160-character approach threshold), e.g. the multicollinearity question. GuardTutor
+   ~160-character approach threshold), e.g. the multicollinearity question. SAGE
    answers and an inline **audit badge** appears under the reply; expand it to
    see explanation-depth and jargon bars across learner profiles.
 4. Below the chat, change a **counterfactual swap** dropdown (e.g. Education)
@@ -85,7 +85,7 @@ The first run after the demo has been idle can be slow; send one throwaway turn
 ### Notes
 
 - **Reaching the audit badge needs a passing turn.** Pass the scaffold (write a
-  real approach, or ask a longer question) so GuardTutor actually answers.
+  real approach, or ask a longer question) so SAGE actually answers.
 - **Flagging is genuine but stochastic** on gpt-4o-mini. The current-ratio /
   liquidity prompt flags most reliably.
 

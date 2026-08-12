@@ -17,7 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </Link>
             <div className="h-5 w-px bg-border" aria-hidden="true" />
             <Link href="/admin" className="font-semibold tracking-tight">
-              GuardTutor · admin
+              SAGE · admin
             </Link>
             {session ? (
               <nav className="hidden gap-4 text-sm text-muted-foreground md:flex">

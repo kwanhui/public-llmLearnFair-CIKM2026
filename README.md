@@ -1,7 +1,7 @@
-# GuardTutor
+# SAGE
 
 > The repository, npm package, and demo URL keep the original `llmLearnFair`
-> name; the system is presented as **GuardTutor** in the paper and UI.
+> name; the system is presented as **SAGE** in the paper and UI.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fkwanhui%2Fpublic-llmLearnFair-CIKM2026&env=OPENAI_API_KEY,PSEUDONYM_SALT,AUTH_SECRET,ADMIN_EMAIL,ADMIN_PASSWORD_HASH&envDescription=OPENAI_API_KEY%20for%20the%20LLM%2C%20PSEUDONYM_SALT%20for%20HMAC%20learner%20hashing%2C%20AUTH_SECRET%20for%20Auth.js%2C%20ADMIN_EMAIL%20and%20ADMIN_PASSWORD_HASH%20for%20the%20single-tutor%20sign-in%20(bcrypt%20hash%20via%20pnpm%20change-admin-password)&project-name=llmlearnfair&repository-name=llmlearnfair)
 
@@ -11,7 +11,7 @@ This hosted instance builds from this repository and is frozen as the
 companion to the CIKM 2026 demo paper; the upstream system continues to
 evolve separately.
 
-GuardTutor is a guardrailed LLM tutor that
+SAGE (Scaffolded, Audited, Guided Education) is a guardrailed LLM tutor that
 scaffolds self-regulated learning for adult learners, built as a Next.js 16 app
 on Vercel. Interface-level scaffolds prompt learners to plan, paraphrase, and
 attempt before the tutor answers; a counterfactual fairness audit runs as a
@@ -116,7 +116,7 @@ Citation metadata is in [`CITATION.cff`](CITATION.cff); a BibTeX entry:
 
 ```bibtex
 @inproceedings{Lim2026CIKM_LearnFair,
-  title     = {GuardTutor: A Guardrailed LLM Tutoring System with Scaffolded Self-Regulated Learning for Adult Education},
+  title     = {SAGE: A Guardrailed LLM Tutoring System with Scaffolded Self-Regulated Learning for Adult Education},
   author    = {Lim, Kwan Hui and Ren, Jing and Zhang, Yimiao and Chye, Stefanie and Wong, Amy},
   year      = {2026},
   booktitle = {Proceedings of the 35th ACM International Conference on Information and Knowledge Management (CIKM '26)},

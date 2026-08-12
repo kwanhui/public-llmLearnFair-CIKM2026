@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 // On /demo the scenarios are ordered to lead with the regression walkthrough
 // (paper Scenario 1, the figure in the manuscript), then the two strongest
 // fairness-audit triggers, then the writing and methodology examples. Each
-// entry spotlights a different GuardTutor ability rather than repeating one task type.
+// entry spotlights a different SAGE ability rather than repeating one task type.
 const DEMO_SCENARIO_ORDER = [
   "regression-interpretation",
   "credit-feature-fairness",
